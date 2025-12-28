@@ -1,0 +1,49 @@
+#hero {
+    text-align: center;
+
+    & .buttons {
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    & p {
+        margin-top: .5rem;
+        font: var(--fw-md) var(--fs-lg)/1.4 var(--ff-sans);
+        color: var(--text-color-secondary);
+    }
+
+    & img[src*="music"] {
+        width: 12.875rem;
+
+    }
+
+    & h1 {
+        margin-top: 1rem;
+    }
+}
+
+@media (width >=80em) {
+    #hero {
+        background: url(../assets/images/Illustration.png) no-repeat bottom center/contain;
+        padding-bottom: 15rem;
+
+        & .buttons {
+
+            margin-top: 3rem;
+        }
+
+        & p {
+            margin-top: 1rem;
+            font-size: 2.5rem;
+        }
+
+        & img[src*="music"] {
+            width: 25.75rem;
+
+        }
+
+        & h1 {
+            margin-top: 1.5rem;
+        }
+    }
+}

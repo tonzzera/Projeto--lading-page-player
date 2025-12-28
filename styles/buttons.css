@@ -1,0 +1,87 @@
+.btn {
+    --btn-color: var(--bg-color);
+    --btn-bg-color: var(--text-color-primary);
+    background: var(--btn-bg-color);
+    color: var(--btn-color);
+
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    border-radius: .5rem;
+    font: var(--fw-md) var(--fs-base)/1.5rem var(--ff-sans)
+}
+
+.btn-sm {
+    font-size: var(--fs-sm);
+    padding: .5rem 1rem;
+}
+
+.btn-md {
+    font-size: var(--fs-md);
+    padding: .75rem 1.5rem;
+}
+
+.btn-lg {
+    font-size: 1.125rem;
+    padding: 1rem 2rem;
+}
+
+.btn-primary {
+    background: var(--text-color-primary);
+    color: var(--bg-color);
+}
+
+.btn:hover {
+    --btn-bg-color: linear-gradient(90deg,
+            var(--brand-color-secondary)0%,
+            var(--brand-color-primary)100%);
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: var(--btn-bg-color);
+
+
+}
+
+.btn[aria-label] {
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        background-color: var(--bg-color);
+        border-radius: inherit;
+        inset: 2px;
+        z-index: 0;
+    }
+
+    &::after {
+        content: attr(aria-label);
+        position: relative;
+        background-color: var(--btn-bg-color);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        z-index: 1;
+    }
+
+
+    .btn:hover {
+        -webkit-background-clip: initial;
+        background-clip: initial;
+        color: var(--btn-bg-color);
+    }
+}
+
+@media (width >=80em) {
+    .btn-sm {
+        padding: .75rem 1.5rem;
+        font-size: var(--fs-base);
+    }
+
+    .btn-md {
+        padding: 1rem 2rem;
+        font-size: 1.125rem;
+    }
+}
