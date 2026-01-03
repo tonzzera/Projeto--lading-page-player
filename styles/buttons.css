@@ -3,15 +3,60 @@
     --btn-bg-color: var(--text-color-primary);
     background: var(--btn-bg-color);
     color: var(--btn-color);
-
+    border: 0;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     width: fit-content;
     border-radius: .5rem;
-    font: var(--fw-md) var(--fs-base)/1.5rem var(--ff-sans)
+
+    font: var(--fw-md) var(--fs-base)/1.5rem var(--ff-sans) &:hover {
+        -webkit-background-clip: initial;
+        background-clip: initial;
+        color: var(--btn-bg-color);
+    }
 }
+/* aqui eu crio os icones do social media no footer e todo o degrade dele*/
+a.social {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: block;
+
+
+    &[aria-label="tiktok"] {
+        background-image: url(../assets/icons/tiktok.svg);
+
+        &:hover {
+            background-image: url(../assets/icons/hover/tiktok-hover.svg);
+        }
+    }
+
+    &[aria-label="instagram"] {
+        background-image: url(../assets/icons/instagram.svg);
+
+        &:hover {
+            background-image: url(../assets/icons/hover/instagram-hover.svg);
+        }
+    }
+
+    &[aria-label="twitter"] {
+        background-image: url(../assets/icons/twitter.svg);
+
+        &:hover {
+            background-image: url(../assets/icons/hover/twitter-hover.svg);
+        }
+    }
+
+    &[aria-label="discord"] {
+        background-image: url(../assets/icons/discord.svg);
+
+        &:hover {
+            background-image: url(../assets/icons/hover/discord-hover.svg);
+        }
+    }
+}
+
 
 .btn-sm {
     font-size: var(--fs-sm);
@@ -43,35 +88,29 @@
 
 
 }
-
+/*aqui eu crio o botao sem conteudo -- criando assim o degrade da borda e do texto que tem dentro dele*/
 .btn[aria-label] {
     position: relative;
 
-    &::before {
+  &::before {
         content: "";
         position: absolute;
         background-color: var(--bg-color);
         border-radius: inherit;
         inset: 2px;
-        z-index: 0;
+
     }
 
     &::after {
         content: attr(aria-label);
         position: relative;
-        background-color: var(--btn-bg-color);
+        background: var(--btn-bg-color);
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
         z-index: 1;
     }
 
-
-    .btn:hover {
-        -webkit-background-clip: initial;
-        background-clip: initial;
-        color: var(--btn-bg-color);
-    }
 }
 
 @media (width >=80em) {
